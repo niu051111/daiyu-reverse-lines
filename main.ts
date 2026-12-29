@@ -6,8 +6,9 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const name = readdirSync(inputDir).find((entry) => entry.endsWith(".in"));
 const data = readFileSync(join(inputDir, name));
 
-// Split into lines at LF bytes only. A trailing LF ends the last line and
-// does not start another one; a final line without LF is still a line.
+// Split into lines at LF bytes only, preserving every other byte exactly.
+// A trailing LF ends the last line and does not start another one; a final
+// line without LF is still a line.
 const lines = [];
 let start = 0;
 for (let i = 0; i < data.length; i++) {
